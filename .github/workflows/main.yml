@@ -42,6 +42,14 @@ jobs:
       # We use sparse checkout to download only Mk/Includes instead of the
       # full repository. This reduces network usage and speeds up CI.
       # -----------------------------------------------------------------------
+      - name: Sparse checkout Mk-kernel/Includes
+        run: |
+          git clone --no-checkout https://github.com/EmbSoft3/Mk-kernel.git Mk-kernel
+          cd Mk-kernel
+          git sparse-checkout init --cone
+          git sparse-checkout set Mk/Includes
+          git checkout
+
       - name: Sparse checkout Mk/Includes
         run: |
           git clone --no-checkout https://github.com/EmbSoft3/Mk.git Mk
@@ -76,7 +84,7 @@ jobs:
       # Step 5 - Configure
       # -----------------------------------------------------------------------
       - name: Configure (${{ matrix.preset }})
-        run: cmake --preset ${{ matrix.preset }} -DINCLUDES_API_PATH=${{ github.workspace }}/Mk/Mk/Includes
+        run: cmake --preset ${{ matrix.preset }} -DINCLUDES_API_PATH=${{ github.workspace }}/Mk/Mk/Includes -DINCLUDES_KERNEL_PATH=${{ github.workspace }}/Mk-kernel/Mk/Includes
 
       # -----------------------------------------------------------------------
       # Step 6 - Build the firmware 

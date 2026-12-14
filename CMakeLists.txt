@@ -43,6 +43,9 @@ endif()
 if(NOT EXISTS "${INCLUDES_API_PATH}")
     message(FATAL_ERROR "INCLUDES_API_PATH '${INCLUDES_API_PATH}' not found.")
 endif()
+if(NOT EXISTS "${INCLUDES_KERNEL_PATH}")
+    message(FATAL_ERROR "INCLUDES_KERNEL_PATH '${INCLUDES_KERNEL_PATH}' not found.")
+endif()
 if(NOT EXISTS "${LD_SCRIPT}")
     message(FATAL_ERROR "Linker script '${LD_SCRIPT}' not found.")
 endif()
@@ -61,10 +64,12 @@ file(GLOB_RECURSE ALL_HEADERS CONFIGURE_DEPENDS
     "${INCLUDES_PATH}/*.asm"
     "${INCLUDES_API_PATH}/*.h"
     "${INCLUDES_API_PATH}/*.asm"
+    "${INCLUDES_KERNEL_PATH}/*.h"
+    "${INCLUDES_KERNEL_PATH}/*.asm"
 )
 
 # Extract unique directories from header list
-set(INCLUDE_DIRS "${INCLUDES_PATH}" "${INCLUDES_API_PATH}")
+set(INCLUDE_DIRS "${INCLUDES_PATH}" "${INCLUDES_API_PATH}" "${INCLUDES_KERNEL_PATH}")
 foreach(_hdr IN LISTS ALL_HEADERS)
     get_filename_component(_dir "${_hdr}" DIRECTORY)
     list(APPEND INCLUDE_DIRS "${_dir}")

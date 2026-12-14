@@ -13,7 +13,8 @@
          "toolchainFile": "${sourceDir}/CMake/arm-none-eabi-toolchain.cmake",
          "binaryDir": "${sourceDir}/build/${presetName}",
          "cacheVariables": {
-            "INCLUDES_API_PATH": "${sourceDir}/../Mk/Mk/Includes"
+            "INCLUDES_KERNEL_PATH": "${sourceDir}/../Mk/Mk/Libs/Kernel/Mk/Includes", 
+            "INCLUDES_API_PATH": "${sourceDir}/../Mk/Mk/Includes" 
          }
       },
       {
